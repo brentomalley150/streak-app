@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beat the Slide — The streak your kid won't want to break</title>
+<meta name="description" content="A daily habit app for kids ages 5–11. Reading, math, music, chores and more — a short routine, ideas that match what your kid loves, and prizes you choose.">
+<style>
+/* Beat the Slide landing page — built on the Beat the Slide design system.
+ * Tokens: streak-v2 src/styles/tokens.css (the parent / marketing surface),
+ * with the kid surface scoped to .on-kid for the dark bands and the app mock-up.
+ * RULE: no color literal below the two token blocks. */
+:root, .on-parent {
+  --bg: #FFFFFF; --bg-alt: #FAFAFE; --panel: #FFFFFF; --panel-alt: #F5F3FF; --border: #EDE9FF;
+  --ink: #1A1F2E; --soft: #4A5568; --muted: #5B6472;
+  --purple: #6C2BD9; --purple-dark: #4A1A9E; --purple-light: #F0ECFF;
+  --gold: #D97706; --gold-text: #B45309; --green: #059669; --green-text: #047857;
+  --red: #DC2626; --blue: #2563EB; --text-on-accent: #FFFFFF;
+
+  --t-hero: 64px; --t-display: 40px; --t-h1: 30px; --t-h2: 22px; --t-h3: 18px;
+  --t-body: 16px; --t-body-sm: 14px; --t-caption: 13px; --t-micro: 11px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --e-1: 0 1px 3px rgba(26,31,46,.08); --e-2: 0 4px 12px rgba(26,31,46,.10); --e-3: 0 10px 30px rgba(26,31,46,.14);
+}
+/* Kid surface — the game. Dark bands and the kid's phone use it. */
+.on-kid {
+  --bg: #0F1A2E; --bg-alt: #1A2942; --panel: #1E3050; --panel-alt: #2A3F63; --border: #3A5380;
+  --ink: #FFFFFF; --soft: #D6E2F5; --muted: #B8C7DF;
+  --purple: #C4B5FD; --purple-dark: #A78BFA; --purple-light: #2A3F63;
+  --gold: #FFD84A; --gold-text: #FFD84A; --green: #5EEA93; --green-text: #5EEA93;
+  --red: #FF6B6B; --blue: #7EB6FF; --text-on-accent: #0F1A2E;
+  background: var(--bg); color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: var(--t-body); line-height: 1.55;
+  color: var(--ink); background: var(--bg-alt); -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+a { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* ── Early-access banner ── */
+.concept-banner {
+  background: var(--purple-dark); color: var(--text-on-accent);
+  padding: var(--s-2) var(--s-5); text-align: center;
+  font-size: var(--t-caption); font-weight: 700;
+}
+.concept-banner a { color: var(--text-on-accent); font-weight: 800; }
+
+/* ── Nav ── */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 0 var(--s-5); height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-size: var(--t-h3); font-weight: 900; color: var(--purple); text-decoration: none;
+  letter-spacing: -.02em; display: flex; align-items: center; gap: 6px;
+}
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-link {
+  color: var(--soft); text-decoration: none; font-size: var(--t-caption); font-weight: 700;
+  padding: 6px var(--s-3); border-radius: var(--r-sm); min-height: 44px; display: inline-flex; align-items: center;
+}
+.nav-link:hover { background: var(--purple-light); color: var(--purple); }
+.nav-cta { background: var(--purple); color: var(--text-on-accent); padding: var(--s-2) var(--s-4); border-radius: var(--r-md); font-weight: 800; }
+.nav-cta:hover { background: var(--purple-dark); color: var(--text-on-accent); }
+
+/* ── Buttons ── */
+.btn-primary, .btn-ghost {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px;
+  padding: var(--s-3) var(--s-5); border-radius: var(--r-md);
+  font-size: var(--t-body); font-weight: 800; text-decoration: none; transition: background .15s;
+}
+.btn-primary { background: var(--purple); color: var(--text-on-accent); border: none; }
+.btn-primary:hover { background: var(--purple-dark); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--panel); }
+
+/* ── Hero (kid surface) ── */
+.hero { padding: var(--s-8) var(--s-5); text-align: center; overflow: hidden; }
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  background: var(--panel); border: 1px solid var(--border); color: var(--soft);
+  font-size: var(--t-caption); font-weight: 700; padding: 6px 14px; border-radius: var(--r-pill);
+  margin-bottom: var(--s-5);
+}
+.hero h1 {
+  font-size: clamp(var(--t-display), 7vw, var(--t-hero));
+  font-weight: 900; line-height: 1.05; letter-spacing: -.03em; color: var(--ink);
+  margin-bottom: var(--s-4); text-wrap: balance;
+}
+.hero h1 .flame { color: var(--gold); }
+.hero-sub { font-size: var(--t-h3); color: var(--soft); max-width: 560px; margin: 0 auto var(--s-6); }
+.hero-ctas { display: flex; gap: var(--s-3); justify-content: center; flex-wrap: wrap; margin-bottom: var(--s-7); }
+.hero-stats { display: flex; justify-content: center; gap: var(--s-6); flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat-val { display: block; font-size: var(--t-h1); font-weight: 900; color: var(--gold); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero-stat-lbl { font-size: var(--t-micro); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+/* Phones: the kid's daily screen (kid surface) and the parent section (parent surface) */
+.hero-phones { margin-top: var(--s-7); display: flex; justify-content: center; gap: var(--s-5); align-items: flex-end; }
+.phone-mock { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 36px; padding: 10px; box-shadow: var(--e-3); }
+.phone-mock.main { width: 248px; }
+.phone-mock.side { width: 208px; margin-bottom: var(--s-5); }
+.phone-screen-inner { background: var(--bg); color: var(--ink); border-radius: 26px; overflow: hidden; padding: 14px; text-align: left; }
+.ps-header { margin-bottom: 10px; }
+.ps-logo { font-size: var(--t-caption); font-weight: 800; color: var(--soft); }
+.ps-track {
+  margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--ink);
+  background: var(--panel); border: 1.5px solid var(--border); border-radius: var(--r-md); padding: 6px 8px;
+}
+.ps-streak { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px 12px; margin-bottom: var(--s-2); }
+.ps-streak-cap { font-size: 10px; font-weight: 700; color: var(--muted); }
+.ps-streak-num { font-size: 32px; font-weight: 800; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ps-streak-sub { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+.ps-bar { height: 5px; background: var(--bg); border-radius: var(--r-pill); overflow: hidden; margin-top: 6px; }
+.ps-bar i { display: block; height: 100%; width: 87%; background: var(--gold); border-radius: var(--r-pill); }
+.ps-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: var(--s-2); }
+.ps-tile { background: var(--panel); border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 3px; text-align: center; }
+.ps-tile.done { border-color: var(--green); background: var(--panel-alt); }
+.ps-tile-ico { font-size: 14px; }
+.ps-tile-lbl { font-size: 9px; font-weight: 800; color: var(--ink); }
+.ps-tile.done .ps-tile-lbl { color: var(--green); }
+.ps-tile-pts { font-size: 8px; font-weight: 800; color: var(--gold-text); }
+.ps-perfect {
+  display: flex; justify-content: space-between; border: 1.5px solid var(--gold); background: var(--panel);
+  border-radius: 10px; padding: 7px 9px; font-size: 9.5px; font-weight: 800; color: var(--gold-text); margin-bottom: var(--s-2);
+}
+.ps-idea { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: var(--s-2) 10px; font-size: 9.5px; color: var(--soft); line-height: 1.4; }
+.ps-idea b { display: block; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.ps-parent-header { display: flex; align-items: center; gap: var(--s-2); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-2) 10px; margin-bottom: var(--s-2); }
+.ps-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--panel-alt); display: grid; place-items: center; font-size: 14px; }
+.ps-name { font-size: 11px; font-weight: 800; color: var(--ink); }
+.ps-chip { font-size: 9px; font-weight: 700; color: var(--purple); background: var(--panel-alt); padding: 2px 6px; border-radius: var(--r-pill); }
+.ps-label { font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 2px 5px; }
+.ps-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 9px; margin-bottom: 6px; font-size: 10px; font-weight: 700; color: var(--ink); line-height: 1.3;
+}
+.ps-row small { font-size: 8.5px; color: var(--muted); font-weight: 700; }
+.ps-ok { font-size: 8.5px; font-weight: 800; color: var(--green-text); background: var(--panel-alt); padding: 2px 6px; border-radius: var(--r-pill); }
+.ps-muted { font-size: 8.5px; font-weight: 700; color: var(--muted); }
+.ps-confirm { font-size: 8.5px; font-weight: 800; color: var(--text-on-accent); background: var(--purple); padding: 3px 7px; border-radius: var(--r-sm); }
+
+/* ── Sections ── */
+.section { padding: var(--s-8) var(--s-5); max-width: 1100px; margin: 0 auto; }
+.band { background: var(--bg); }
+.eyebrow { display: inline-block; font-size: var(--t-micro); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); margin-bottom: var(--s-3); }
+.section-title {
+  font-size: clamp(var(--t-h1), 4vw, var(--t-display)); font-weight: 900; color: var(--ink);
+  letter-spacing: -.02em; line-height: 1.1; margin-bottom: var(--s-4); text-wrap: balance;
+}
+.section-sub { font-size: var(--t-h3); color: var(--soft); max-width: 560px; }
+
+/* Problem (kid surface band) */
+.problem-bar { padding: var(--s-7) var(--s-5); text-align: center; border-top: 1px solid var(--border); }
+.problem-bar blockquote {
+  font-size: clamp(var(--t-h2), 3.5vw, var(--t-h1)); font-weight: 700; color: var(--ink);
+  line-height: 1.4; max-width: 700px; margin: 0 auto var(--s-3); text-wrap: balance;
+}
+.problem-bar blockquote em { color: var(--purple); font-style: normal; }
+.problem-bar cite { font-size: var(--t-body-sm); color: var(--muted); font-weight: 600; font-style: normal; }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+.step { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
+.step-num {
+  width: 40px; height: 40px; background: var(--purple); color: var(--text-on-accent); border-radius: var(--r-md);
+  display: grid; place-items: center; font-size: var(--t-h3); font-weight: 900; margin-bottom: var(--s-4);
+}
+.step h3 { font-size: var(--t-h3); font-weight: 800; color: var(--ink); margin-bottom: var(--s-2); }
+.step p { font-size: var(--t-body); color: var(--soft); }
+.step-note { margin-top: var(--s-4); padding: 10px var(--s-3); background: var(--panel-alt); border-radius: var(--r-md); font-size: var(--t-body-sm); color: var(--purple); font-weight: 600; line-height: 1.45; }
+
+/* Tracks and who-it's-for cards */
+.for-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-4); margin-top: var(--s-7); }
+.tracks-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.for-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5) var(--s-5); text-align: center; }
+.for-emoji { font-size: 40px; margin-bottom: var(--s-3); display: block; }
+.for-title { font-size: var(--t-h3); font-weight: 800; color: var(--ink); margin-bottom: var(--s-2); }
+.for-desc { font-size: var(--t-body-sm); color: var(--soft); line-height: 1.55; }
+
+/* Use cases */
+.use-cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+.use-case { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.uc-header { padding: var(--s-5) var(--s-5) var(--s-4); border-bottom: 1px solid var(--border); }
+.uc-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+.uc-tag { font-size: var(--t-micro); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+.uc-title { font-size: var(--t-h2); font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.uc-sub { font-size: var(--t-body-sm); color: var(--soft); margin-top: var(--s-1); }
+.uc-personas { padding: var(--s-4) var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+.uc-persona { display: flex; gap: 10px; align-items: flex-start; }
+.uc-persona-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--panel-alt); display: grid; place-items: center; font-size: var(--t-body); flex-shrink: 0; }
+.uc-persona-text { flex: 1; min-width: 0; }
+.uc-persona-role { font-size: var(--t-micro); font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.uc-persona-desc { font-size: var(--t-body-sm); color: var(--soft); margin-top: 2px; line-height: 1.45; }
+
+/* Safe by design (kid surface band) */
+.safe-section { padding: var(--s-8) var(--s-5); }
+.safe-inner { max-width: 1100px; margin: 0 auto; }
+.safe-eyebrow { display: inline-block; font-size: var(--t-micro); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); margin-bottom: var(--s-3); }
+.safe-title { font-size: clamp(var(--t-h1), 4vw, var(--t-display)); font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.1; margin-bottom: var(--s-3); text-wrap: balance; }
+.safe-sub { font-size: var(--t-h3); color: var(--soft); max-width: 560px; margin-bottom: var(--s-7); }
+.safe-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--s-4); }
+.safe-feature { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
+.safe-feature-icon { font-size: 28px; margin-bottom: var(--s-3); display: block; }
+.safe-feature h3 { font-size: var(--t-h3); font-weight: 800; color: var(--ink); margin-bottom: var(--s-2); }
+.safe-feature p { font-size: var(--t-body-sm); color: var(--soft); line-height: 1.55; }
+.safe-quote-bar { margin-top: var(--s-7); background: var(--panel-alt); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5) var(--s-6); display: flex; gap: var(--s-5); align-items: flex-start; }
+.safe-quote-icon { font-size: 36px; flex-shrink: 0; }
+.safe-quote-text { font-size: var(--t-h3); color: var(--ink); line-height: 1.6; }
+.safe-quote-attr { font-size: var(--t-body-sm); color: var(--muted); margin-top: var(--s-2); font-weight: 600; }
+
+/* Proof */
+.proof-section { background: var(--bg); }
+.proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-4); margin-top: var(--s-7); }
+.proof-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4); text-align: center; }
+.proof-num { font-size: clamp(var(--t-h1), 4vw, var(--t-display)); font-weight: 900; color: var(--purple); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.proof-label { font-size: var(--t-body-sm); color: var(--soft); font-weight: 600; margin-top: 6px; line-height: 1.4; }
+.proof-story { margin-top: var(--s-7); background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: center; }
+.proof-story-text { min-width: 0; }
+.proof-story-text h3 { font-size: var(--t-h2); font-weight: 900; color: var(--ink); margin-bottom: var(--s-3); }
+.proof-story-text p { font-size: var(--t-body); color: var(--soft); line-height: 1.65; margin-bottom: var(--s-3); }
+.proof-story-text a { color: var(--purple); font-weight: 700; text-decoration: none; }
+.proof-story-text a:hover { text-decoration: underline; }
+.proof-claims { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.proof-claim { display: flex; gap: var(--s-3); align-items: flex-start; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px var(--s-4); }
+.claim-icon { font-size: 20px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+.claim-text h4 { font-size: var(--t-body-sm); font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+.claim-text p { font-size: var(--t-caption); color: var(--soft); line-height: 1.45; }
+
+/* Closing call to action (purple fill) */
+.cta-section { background: var(--purple); padding: var(--s-8) var(--s-5); text-align: center; }
+.cta-section h2 { font-size: clamp(var(--t-h1), 4vw, var(--t-display)); font-weight: 900; color: var(--text-on-accent); letter-spacing: -.02em; margin-bottom: var(--s-3); text-wrap: balance; }
+.cta-section p { font-size: var(--t-h3); color: var(--text-on-accent); max-width: 500px; margin: 0 auto var(--s-6); line-height: 1.6; }
+.cta-section .btn-primary { background: var(--bg); color: var(--purple); }
+.cta-section .btn-primary:hover { background: var(--purple-light); }
+
+/* Footer (kid surface band) */
+footer { padding: var(--s-6) var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: space-between; align-items: center; }
+.footer-brand { font-size: var(--t-h3); font-weight: 900; color: var(--ink); }
+.footer-links { display: flex; gap: var(--s-5); flex-wrap: wrap; }
+.footer-link { color: var(--soft); text-decoration: none; font-size: var(--t-caption); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.footer-link:hover { color: var(--ink); }
+.footer-note { width: 100%; font-size: var(--t-caption); color: var(--muted); font-weight: 600; text-align: center; padding-top: var(--s-4); border-top: 1px solid var(--border); margin-top: var(--s-2); }
+
+@media (max-width: 700px) {
+  .proof-story { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-5); }
+  .safe-quote-bar { flex-direction: column; }
+}
+@media (max-width: 680px) { .nav-links .nav-link:not(.nav-cta) { display: none; } }
+@media (max-width: 520px) { .phone-mock.side { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Early-access banner -->
+<div class="concept-banner">
+  🚧 Early access — the app works, and we're still building &nbsp;·&nbsp;
+  <a href="app/">Try the app →</a>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <a class="nav-brand" href="/">🔥 Beat the Slide</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#tracks">Tracks</a>
+    <a class="nav-link nav-cta" href="app/">Try it free</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero on-kid">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">📚 Started as a summer reading app. Now it's year-round.</div>
+    <h1>The streak your kid<br>won't want to <span class="flame">break.</span></h1>
+    <p class="hero-sub">Pick a track — reading, math, music, chores, calm. Your kid gets a short daily routine, ideas that match what they love, and points toward prizes you choose.</p>
+    <div class="hero-ctas">
+      <a href="app/" class="btn-primary">🚀 Try it free</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val">6</span>
+        <span class="hero-stat-lbl">Tracks</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">9</span>
+        <span class="hero-stat-lbl">Kid-picked themes</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">K–5</span>
+        <span class="hero-stat-lbl">Ages 5–11</span>
+      </div>
+    </div>
+
+    <!-- Phone mockups: drawn from the real app's screens -->
+    <div class="hero-phones">
+      <!-- Side phone: the parent section -->
+      <div class="phone-mock side">
+        <div class="phone-screen-inner on-parent">
+          <div class="ps-parent-header">
+            <div class="ps-avatar">🔒</div>
+            <div>
+              <div class="ps-name">Parent section</div>
+              <span class="ps-chip">PIN protected</span>
+            </div>
+          </div>
+          <div class="ps-label">Family prizes</div>
+          <div class="ps-row"><span>🎬 Pick the movie<br><small>20 pts</small></span><span class="ps-ok">Unlocked</span></div>
+          <div class="ps-row"><span>🍦 Ice cream trip<br><small>60 pts</small></span><span class="ps-muted">14 to go</span></div>
+          <div class="ps-label">Chores to check</div>
+          <div class="ps-row"><span>🧸 Tidy up<br><small>Today · +2</small></span><span class="ps-confirm">Confirm</span></div>
+        </div>
+      </div>
+
+      <!-- Main phone: the kid's daily screen -->
+      <div class="phone-mock main">
+        <div class="phone-screen-inner">
+          <div class="ps-header">
+            <div class="ps-logo">Hey Declan 👋</div>
+            <div class="ps-track">🎵 Music Practice · 🥁 Drums</div>
+          </div>
+          <div class="ps-streak">
+            <div class="ps-streak-num">9</div>
+            <div class="ps-streak-cap">day streak · 🔥 Still alive</div>
+            <div class="ps-streak-sub">46 pts · 4 to Soloist</div>
+            <div class="ps-bar"><i></i></div>
+          </div>
+          <div class="ps-tiles">
+            <div class="ps-tile done"><div class="ps-tile-ico">🥁</div><div class="ps-tile-lbl">Practice</div><div class="ps-tile-pts">+3 pts</div></div>
+            <div class="ps-tile done"><div class="ps-tile-ico">🎧</div><div class="ps-tile-lbl">Listen</div><div class="ps-tile-pts">+1 pt</div></div>
+            <div class="ps-tile done"><div class="ps-tile-ico">🎼</div><div class="ps-tile-lbl">Learn</div><div class="ps-tile-pts">+3 pts</div></div>
+          </div>
+          <div class="ps-perfect"><span>🌟 Perfect day! +2 bonus</span><span>3/3</span></div>
+          <div class="ps-idea"><b>Today's idea · Music</b>Play a rock beat: kick on 1 and 3, snare on 2 and 4.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ── -->
+<div class="problem-bar on-kid">
+  <blockquote>Every spring, test scores show <em>exactly where your kid is behind.</em> Then nothing connects those numbers to what they do next.</blockquote>
+  <cite>The average K–5 student loses 1–2 months of reading skill over the summer (Cooper et al.)</cite>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<div class="section" id="how">
+  <span class="eyebrow">How it works</span>
+  <h2 class="section-title">Simple for everyone<br>involved.</h2>
+  <p class="section-sub">One daily loop for kids, the controls for grown-ups — the same on every track.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Start a challenge</h3>
+      <p>Pick a track and how long it runs — 12 weeks unless you choose otherwise. Keep it to your own kids, or share a link with friends or a whole class.</p>
+      <div class="step-note">Every joining parent sees exactly what's shared, and confirms for their own child.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Kids build their streak</h3>
+      <p>One tap per activity. Each tile shows its points, ideas and rank names match the theme they picked — from chess and sports to art, space and fantasy — and doing everything in a day earns a perfect-day bonus. Points climb through ranks, plus a weekly bonus activity.</p>
+      <div class="step-note">Forgot to log? Kids can fill in any day from the past week.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Parents stay in charge</h3>
+      <p>A PIN-protected parent section. Set your own prizes, confirm chores, and add spring test scores so the reading routine starts where your child actually is.</p>
+      <div class="step-note">Cashing in a prize never costs a single point.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TRACKS ── -->
+<div class="band">
+  <div class="section" id="tracks">
+    <span class="eyebrow">Tracks</span>
+    <h2 class="section-title">Six habits.<br>One game.</h2>
+    <p class="section-sub">Every track runs on the same streak, points and prizes. Only the daily activities change.</p>
+
+    <div class="for-grid tracks-grid">
+      <div class="for-card">
+        <span class="for-emoji">📚</span>
+        <div class="for-title">Reading Slide</div>
+        <div class="for-desc">15 minutes reading, 10 writing, 5 to wrap up. Set from your child's spring scores, if you have them.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🔢</span>
+        <div class="for-title">Math Facts</div>
+        <div class="for-desc">Times-table fluency: a quick drill, a review, and one word-problem challenge a day.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🎵</span>
+        <div class="for-title">Music Practice</div>
+        <div class="for-desc">Practice, listen, learn. Kids pick their instrument — drums, guitar, piano, trombone and more.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🎒</span>
+        <div class="for-title">Back to School</div>
+        <div class="for-desc">Homework started, 20 minutes of practice, bag packed for tomorrow.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🧹</span>
+        <div class="for-title">Home Helper</div>
+        <div class="for-desc">Make the bed, tidy up, help out. You set the chores and the points, and confirm when they're done.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🧘</span>
+        <div class="for-title">Mindful Kid</div>
+        <div class="for-desc">Five calm minutes: breathe, notice something good, check in.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── USE CASES ── -->
+<div>
+  <div class="section">
+    <span class="eyebrow">Built for</span>
+    <h2 class="section-title">One challenge,<br>any group size.</h2>
+    <p class="section-sub">The person who starts a challenge is the same role at three sizes — a parent, an instructor, a teacher.</p>
+
+    <div class="use-cases-grid">
+
+      <div class="use-case">
+        <div class="uc-header">
+          <span class="uc-emoji">🏡</span>
+          <div class="uc-tag">Household · 2–6 kids</div>
+          <div class="uc-title">Summer reading with friends</div>
+          <div class="uc-sub">A mom runs a reading challenge for her kids and two of their friends</div>
+        </div>
+        <div class="uc-personas">
+          <div class="uc-persona">
+            <div class="uc-persona-icon">🛠</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Creator</div>
+              <div class="uc-persona-desc">Picks the track and length, then pastes one link into the group chat.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">⭐</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Kids</div>
+              <div class="uc-persona-desc">A shared leaderboard with their friends — and company that makes the habit stick.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">👪</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Parents</div>
+              <div class="uc-persona-desc">Each family sets its own prizes. They're never shown in the challenge.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="use-case">
+        <div class="uc-header">
+          <span class="uc-emoji">🥁</span>
+          <div class="uc-tag">Instructor · 5–15 students</div>
+          <div class="uc-title">Practice between lessons</div>
+          <div class="uc-sub">A drum teacher runs a Music Practice challenge for her students</div>
+        </div>
+        <div class="uc-personas">
+          <div class="uc-persona">
+            <div class="uc-persona-icon">🛠</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Instructor</div>
+              <div class="uc-persona-desc">Runs a ready-made 12-week program — no curriculum to write. Sees who's practicing.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">⭐</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Students</div>
+              <div class="uc-persona-desc">Practice, listen and learn each day, with tips for their own instrument.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">👪</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Parents</div>
+              <div class="uc-persona-desc">Practice happens without nagging, because the streak is on the line.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="use-case">
+        <div class="uc-header">
+          <span class="uc-emoji">🏫</span>
+          <div class="uc-tag">Classroom · 20–30 kids</div>
+          <div class="uc-title">Class vs. class</div>
+          <div class="uc-sub">A 3rd-grade teacher takes on the class next door</div>
+        </div>
+        <div class="uc-personas">
+          <div class="uc-persona">
+            <div class="uc-persona-icon">🛠</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Teachers</div>
+              <div class="uc-persona-desc">Each teacher adds their own class as a team and shares their class's link.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">⭐</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Students</div>
+              <div class="uc-persona-desc">Teams rank by average points per kid, so class size never decides the winner.</div>
+            </div>
+          </div>
+          <div class="uc-persona">
+            <div class="uc-persona-icon">👪</div>
+            <div class="uc-persona-text">
+              <div class="uc-persona-role">Parents</div>
+              <div class="uc-persona-desc">A teacher invites; only a parent can join their own child.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── SAFE FOR KIDS ── -->
+<div class="safe-section on-kid">
+  <div class="safe-inner">
+    <span class="safe-eyebrow">Safe by design</span>
+    <h2 class="safe-title">Made for kids under 13,<br>and their parents.</h2>
+    <p class="safe-sub">Kids don't have accounts — they're profiles under a parent's. And everything they see was written by a person.</p>
+
+    <div class="safe-features-grid">
+      <div class="safe-feature">
+        <span class="safe-feature-icon">✍️</span>
+        <h3>Human-written, no AI</h3>
+        <p>Every routine, idea and weekly bonus comes from lists people wrote and reviewed. Nothing your kid sees is generated, and their data never goes to an AI company.</p>
+      </div>
+      <div class="safe-feature">
+        <span class="safe-feature-icon">🙂</span>
+        <h3>First name and a score</h3>
+        <p>That's all a challenge ever shows: a first name, an avatar and points for that track. Never a last name, photo or location.</p>
+      </div>
+      <div class="safe-feature">
+        <span class="safe-feature-icon">🔑</span>
+        <h3>Only you can join your kid</h3>
+        <p>A friend or teacher can invite. Only a child's own parent can say yes — one kid at a time — and leave in one tap.</p>
+      </div>
+      <div class="safe-feature">
+        <span class="safe-feature-icon">🏠</span>
+        <h3>Scores stay in the family</h3>
+        <p>Test scores live in the PIN-protected parent section. Never shown to your kid or anyone in a challenge, and you can delete them any time.</p>
+      </div>
+    </div>
+
+    <div class="safe-quote-bar">
+      <div class="safe-quote-icon">📈</div>
+      <div>
+        <div class="safe-quote-text">Optional for Reading: turn on a fall estimate to see roughly where your child's fall MAP Reading score lands if they keep this pace — shown as a range, for parents only.</div>
+        <div class="safe-quote-attr">An estimate based on activity pace — not a test result. Off until you turn it on.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROOF ── -->
+<div class="proof-section">
+  <div class="section">
+    <span class="eyebrow">The proof</span>
+    <h2 class="section-title">Built by a parent.<br>Tested on a real kid.</h2>
+    <p class="section-sub">Not a concept. A working app, 6 enrolled families, and a real result: Declan's reading went up over the summer, not down.</p>
+
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-num">+14</div>
+        <div class="proof-label">Points gained on Declan's MAP Reading score, spring to fall</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">3 days</div>
+        <div class="proof-label">To build v1 — solo, with Claude as co-pilot</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">6</div>
+        <div class="proof-label">Families enrolled via organic word-of-mouth</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">6</div>
+        <div class="proof-label">Tracks live — up from one reading track</div>
+      </div>
+    </div>
+
+    <div class="proof-story">
+      <div class="proof-story-text">
+        <h3>Declan's story</h3>
+        <p>Declan's mom, Kate, came up with the idea and built this app over a long weekend for her 4th-grade son, who wasn't reading voluntarily. Four weeks later, Declan was opening the app on his own, logging books, and sitting at Knight rank on the leaderboard.</p>
+        <p>The bet was simple: his reading wouldn't slide backwards over the summer. His fall MAP retest says it didn't — his reading score went up 14 points. We promised to publish the result either way.</p>
+        <a href="story.html">Read how it was built →</a>
+      </div>
+      <div class="proof-claims">
+        <div class="proof-claim">
+          <div class="claim-icon">✅</div>
+          <div class="claim-text">
+            <h4>Behavior loop works</h4>
+            <p>A kid who wasn't reading voluntarily opens the app on his own and picks up books.</p>
+          </div>
+        </div>
+        <div class="proof-claim">
+          <div class="claim-icon">✅</div>
+          <div class="claim-text">
+            <h4>Build economics work</h4>
+            <p>A parent + AI shipped a multi-family real-time app in 3 days for $0.</p>
+          </div>
+        </div>
+        <div class="proof-claim">
+          <div class="claim-icon">✅</div>
+          <div class="claim-text">
+            <h4>Acquisition story works</h4>
+            <p>"A parent vibe-coded this for her kid" drives organic sharing among other parents.</p>
+          </div>
+        </div>
+        <div class="proof-claim">
+          <div class="claim-icon">✅</div>
+          <div class="claim-text">
+            <h4>No summer slide — for Declan</h4>
+            <p>His MAP Reading score went up 14 points from spring to fall. One kid, one summer — so next we're testing it with more families.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHO IT'S FOR ── -->
+<div>
+  <div class="section">
+    <span class="eyebrow">Who it's for</span>
+    <h2 class="section-title">If you're trying to build<br>a habit in a kid, this is for you.</h2>
+
+    <div class="for-grid">
+      <div class="for-card">
+        <span class="for-emoji">👩‍👧</span>
+        <div class="for-title">Parents</div>
+        <div class="for-desc">Build several habits at once without buying several apps — one routine per track, all in one place.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">👩‍🏫</span>
+        <div class="for-title">Teachers</div>
+        <div class="for-desc">Run a class challenge, or take on another class. Every family still decides for its own child.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">🎵</span>
+        <div class="for-title">Instructors & coaches</div>
+        <div class="for-desc">Piano teachers, drum instructors, tutors. Run a practice challenge so the work happens between sessions.</div>
+      </div>
+      <div class="for-card">
+        <span class="for-emoji">👨‍👩‍👧‍👦</span>
+        <div class="for-title">Friends & groups</div>
+        <div class="for-desc">Neighbors, cousins, summer programs. Share one link and let a little friendly competition do the rest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-section" id="start">
+  <h2>Ready to build the streak<br>your kid won't break?</h2>
+  <p>Beat the Slide is in early access and free to try. Sign in, add your kid, and pick a track in a couple of minutes.</p>
+  <a href="app/" class="btn-primary">🚀 Start now — it's free</a>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="on-kid">
+  <div class="footer-brand">🔥 Beat the Slide</div>
+  <div class="footer-links">
+    <a class="footer-link" href="app/">Open the app</a>
+    <a class="footer-link" href="story.html">How it was built</a>
+    <a class="footer-link" href="https://github.com/brentomalley150/streak-app" target="_blank">GitHub ↗</a>
+  </div>
+  <div class="footer-note">Early access — the app works, and we're still building. Created and built by Kate O'Malley. Strategy advisor: Brent O'Malley.</div>
+</footer>
+
+</body>
+
+</html>
