@@ -16,12 +16,12 @@ this repo — that lives in `beat-the-slide-hub` (private).
 `/app` is build output, not source. Never edit it by hand.
 
 ```bash
-cd ~/Documents/streak-v2
+cd ~/dev/streak-v2
 npm run build
 
-cd ~/Documents/streak-app
+cd ~/dev/streak-app
 rm -rf app && mkdir app
-cp -R ~/Documents/streak-v2/dist/* app/
+cp -R ~/dev/streak-v2/dist/* app/
 git add -A && git commit -m "Update app build" && git push
 ```
 
