@@ -13,17 +13,21 @@ this repo — that lives in `beat-the-slide-hub` (private).
 
 ## Updating the app
 
-`/app` is build output, not source. Never edit it by hand.
+`/app` is build output, not source. Never edit it by hand, and don't copy a build in yourself.
+
+It's published from streak-v2 by its publish script, which builds exactly a merged `main` commit
+whose checks passed, replaces `/app`, writes `app/build.json` naming that commit, and commits here.
+The steps, including the phone check and the rules, are in streak-v2's `docs/RELEASE-CHECKLIST.md`.
 
 ```bash
 cd ~/dev/streak-v2
-npm run build
-
-cd ~/dev/streak-app
-rm -rf app && mkdir app
-cp -R ~/dev/streak-v2/dist/* app/
-git add -A && git commit -m "Update app build" && git push
+npm run publish:app -- --check     # the gates; changes nothing
+npm run publish:app                # build and commit here (doesn't push)
+git -C ~/dev/streak-app push origin main     # this publishes beattheslide.com
+npm run publish:app -- --verify    # is the live app that commit?
 ```
+
+Which streak-v2 commit is live: <https://beattheslide.com/app/build.json>.
 
 Source maps are never built for production: `vite.config.ts` sets
 `sourcemap: command === 'serve'`, so dev keeps them and the public bundle has
